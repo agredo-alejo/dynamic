@@ -10,11 +10,12 @@ export const mouse: Mouse = {
     dragging: false,
 };
 
-let mouseDraggedCallback: Function = () => { }
+let mouseDraggedCallback: () => void = () => { }
 
-export const onMouseDragg = (callback: Function) => {
+export const onMouseDrag = (callback: () => void) => {
     mouseDraggedCallback = callback
 }
+export const onMouseDragg = onMouseDrag
 const mousemove = (event: MouseEvent) => {
     mouse.x = event.clientX;
     mouse.y = event.clientY;
@@ -23,8 +24,10 @@ const mousemove = (event: MouseEvent) => {
     }
 }
 const touchmove = (event: TouchEvent) => {
-    mouse.x = event.targetTouches[0].pageX;
-    mouse.y = event.targetTouches[0].pageY;
+    const touch = event.targetTouches[0];
+    if (!touch) return;
+    mouse.x = touch.clientX;
+    mouse.y = touch.clientY;
     if (mouse.dragging) {
         mouseDraggedCallback();
     }
@@ -35,8 +38,10 @@ const mousedown = (event: MouseEvent) => {
     mouse.dragging = true;
 }
 const touchstart = (event: TouchEvent) => {
-    mouse.x = event.targetTouches[0].pageX;
-    mouse.y = event.targetTouches[0].pageY;
+    const touch = event.targetTouches[0];
+    if (!touch) return;
+    mouse.x = touch.clientX;
+    mouse.y = touch.clientY;
     mouse.dragging = true;
 }
 const stopDragging = () => {

@@ -3,21 +3,21 @@ const Tau = Math.PI * 2
 
 export const rgbaColor = (color: number[] | number, green = 0, blue = 0, alpha = 1) => {
     if (color instanceof Array) {
-        return `rgba( ${color[0]}, ${color[1]}, ${color[2]}, ${color[3] || 1})`
+        return `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${color[3] ?? 1})`
     }
-    return `rgba( ${color}, ${green}, ${blue}, ${alpha})`
+    return `rgba(${color}, ${green}, ${blue}, ${alpha})`
 }
 
 export const grayScaleColor = (amount: number[] | number, alpha = 1) => {
     if (amount instanceof Array) {
-        return `rgba( ${amount[0]}, ${amount[0]}, ${amount[0]}, ${amount[1] || 1})`
+        return `rgba(${amount[0]}, ${amount[0]}, ${amount[0]}, ${amount[1] ?? 1})`
     }
-    return `rgba( ${amount}, ${amount}, ${amount}, ${alpha})`
+    return `rgba(${amount}, ${amount}, ${amount}, ${alpha})`
 }
 
-export const hslaColor = (hue: number[] | number, saturation = 100, lightness = 100, alpha = 50) => {
+export const hslaColor = (hue: number[] | number, saturation = 100, lightness = 50, alpha = 1) => {
     if (hue instanceof Array) {
-        return `hsla(${hue[0]}, ${hue[1]}%, ${hue[2]}%, ${hue[3] || 1})`
+        return `hsla(${hue[0]}, ${hue[1]}%, ${hue[2]}%, ${hue[3] ?? 1})`
     }
     return `hsla(${hue}, ${saturation}%, ${lightness}%, ${alpha})`
 }
@@ -116,9 +116,9 @@ export const circle = (
     ctx.arc(
         position,
         positionY,
-        radius || ctx.lineWidth,
-        startAngle || 0,
-        endAngle || Tau,
+        radius ?? ctx.lineWidth,
+        startAngle ?? 0,
+        endAngle ?? Tau,
         anticlockwise
     )
 
@@ -147,9 +147,9 @@ export const circleVector = (
     ctx.arc(
         position.x,
         position.y,
-        radius || ctx.lineWidth,
-        startAngle || 0,
-        endAngle || Tau,
+        radius ?? ctx.lineWidth,
+        startAngle ?? 0,
+        endAngle ?? Tau,
         anticlockwise)
 }
 
@@ -170,7 +170,7 @@ export const rect = (
 ) => {
 
     ctx.beginPath()
-    ctx.rect(position, positionY, width, height || width)
+    ctx.rect(position, positionY, width, height ?? width)
 }
 /**
  * @param ctx CanvasRenderingContext2D
@@ -186,7 +186,7 @@ export const rectVector = (
 ) => {
 
     ctx.beginPath()
-    ctx.rect(position.x, position.y, width, height || width)
+    ctx.rect(position.x, position.y, width, height ?? width)
 }
 
 export const lineVector = (ctx: CanvasRenderingContext2D, point1: Vector, point2: Vector) => {
